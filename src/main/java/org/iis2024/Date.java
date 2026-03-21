@@ -16,17 +16,17 @@ import java.text.SimpleDateFormat;
  * month, and year values cannot be changed.
  */
 public class Date {
-  private final int tag;
-  private final int monat;
-  private final int jahr;
+  private final int day;
+  private final int month;
+  private final int year;
   private int fieldAddedByCollaborator;
   /**
    * Retrieves the day component of this date.
    *
    * @return The day of the month (1-31).
    */
-  public int getTag() {
-    return tag;
+  public int getDay() {
+    return day;
   }
 
   /**
@@ -34,8 +34,8 @@ public class Date {
    *
    * @return The month of the year (1-12).
    */
-  public int getMonat() {
-    return monat;
+  public int getMonth() {
+    return month;
   }
 
   /**
@@ -43,22 +43,22 @@ public class Date {
    *
    * @return The year (within the valid range of 1900 to 2050).
    */
-  public int getJahr() {
-    return jahr;
+  public int getYear() {
+    return year;
   }
 
   /**
    * Constructs a Date object representing a specific day, month, and year.
    *
-   * @param tag The day of the month (1-31).
-   * @param monat The month of the year (1-12).
-   * @param jahr The year (should ideally be within the valid range of 1900 to 2050 for validation
+   * @param day The day of the month (1-31).
+   * @param month The month of the year (1-12).
+   * @param year The year (should ideally be within the valid range of 1900 to 2050 for validation
    *     to pass).
    */
-  public Date(int tag, int monat, int jahr) {
-    this.tag = tag;
-    this.monat = monat;
-    this.jahr = jahr;
+  public Date(int day, int month, int year) {
+    this.day = day;
+    this.month = month;
+    this.year = year;
   }
 
   /**
@@ -75,11 +75,11 @@ public class Date {
     SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
     dateFormat.setLenient(false);
 
-    String dateString = String.format("%d/%d/%d", tag, monat, jahr);
+    String dateString = String.format("%d/%d/%d", day, month, year);
 
     try {
       dateFormat.parse(dateString);
-      return (jahr >= 1900) && (jahr <= 2050);
+      return (year >= 1900) && (year <= 2050);
     } catch (ParseException e) {
       return false;
     }
